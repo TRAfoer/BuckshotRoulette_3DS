@@ -1,0 +1,31 @@
+	shell.visible=false
+	camera.environment=original_environment
+	post.hide()
+	var card=MeshInstance3D.new()
+	var quad=QuadMesh.new()
+	quad.size=Vector2(1.4,1.4)
+	card.mesh=quad
+	scene.add_child(card)
+	for record in config.charts:
+		var src:Material=decode(record.ref)
+		var mat=src.duplicate() as BaseMaterial3D
+		assert(mat!=null)
+		# Vertex tint, layer opacity and per-corner AO live in the runtime mesh.
+		mat.transparency=BaseMaterial3D.TRANSPARENCY_DISABLED
+		mat.albedo_color=Color.WHITE
+		mat.uv1_scale=Vector3.ONE
+		mat.uv1_offset=Vector3.ZERO
+		mat.vertex_color_use_as_albedo=false
+		card.material_override=mat
+		var center=Vector3(-4.0,0.7,0.0)
+		for i in 3:
+			var back=[Vector3.UP,Vector3(-1.0,0.35,0.0).normalized(),Vector3(0.0,0.35,1.0).normalized()][i]
+			card.global_position=center
+			card.look_at(center-back,Vector3.BACK if i==0 else Vector3.UP)
+			camera.global_transform=card.global_transform
+			camera.global_position=center+back*3.0
+			for f in 4: await process_frame
+			RenderingServer.force_draw(false)
+			assert(viewport.get_texture().get_image().save_png(config.output.path_join(record.name+"_"+str(i)+".png"))==OK)
+		print("CHART ", record.name, " ",record.label)
+	quit(0)

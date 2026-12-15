@@ -1,0 +1,2 @@
+# Preserve source bytes used by reference hashes and LF shell scripts.
+* -text

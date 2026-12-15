@@ -1,0 +1,20 @@
+config_version=5
+
+[application]
+config/name="Buckshot Roulette 3DS Camera"
+config/features=PackedStringArray("4.1")
+run/main_scene="res://camera.tscn"
+boot_splash/show_image=false
+
+[display]
+window/size/viewport_width=400
+window/size/viewport_height=240
+window/size/window_width_override=400
+window/size/window_height_override=240
+
+[debug]
+file_logging/enable_file_logging=false
+file_logging/enable_file_logging.pc=false
+
+[rendering]
+renderer/rendering_method="gl_compatibility"

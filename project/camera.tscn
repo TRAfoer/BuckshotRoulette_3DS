@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://camera.gd" id="1_camera"]
+[ext_resource type="Script" path="res://scripts/CameraShaker.gd" id="2_shake"]
+
+[node name="Director" type="Node3D"]
+script = ExtResource("1_camera")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+current = true
+fov = 65.5
+
+[node name="Shaker" type="Node" parent="." node_paths=PackedStringArray("camera_to_shake")]
+script = ExtResource("2_shake")
+camera_to_shake = NodePath("../Camera3D")
+intensity = 0.09
+duration = 0.7
